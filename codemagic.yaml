@@ -1,0 +1,14 @@
+workflows:
+  build-debug:
+    name: Build debug APK
+    environment:
+      flutter: false
+    scripts:
+      - name: Checkout
+        script: |
+          echo "Starting build"
+      - name: Build APK
+        script: |
+          ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/app-debug.apk
